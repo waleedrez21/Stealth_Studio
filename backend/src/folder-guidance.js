@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+export const studySimIntro = 'Use these scripts to promote StudySim, not StealthGPT.';
+
 export const studySimDescription =
   'These scripts are for StudySim only. Do not use them to promote StealthGPT: studying, flashcards and quizzes are StudySim features.';
 
@@ -12,7 +14,7 @@ export const descriptionFolders = new Set([
 ]);
 
 export const folderDescriptionInput = z.object({
-  description: z.string().trim().max(1000, 'Keep the folder description under 1,000 characters.'),
+  description: z.string().trim().max(1000 + studySimIntro.length + 2, 'Keep the folder description short.'),
   revision: z.number().int().nonnegative(),
 });
 

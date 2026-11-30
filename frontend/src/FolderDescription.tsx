@@ -4,7 +4,7 @@ import { useSession } from './session';
 import { folderId, subfolderId, scriptFolderName } from './folders';
 
 const studySimDefault =
-  'These scripts are for StudySim only. Do not use them to promote StealthGPT: studying, flashcards and quizzes are StudySim features.';
+  'Use these scripts to promote StudySim, not StealthGPT.\n\nThese scripts are for StudySim only. Do not use them to promote StealthGPT: studying, flashcards and quizzes are StudySim features.';
 type Description = { description: string; revision: number };
 
 export default function FolderDescription({ folder, subfolder = '', editable = false }: {
@@ -54,10 +54,9 @@ function DescriptionPanel({ id, name, editable }: { id: string; name: string; ed
   if (!isStudySim && !value.description && !(editable && coach)) return null;
   return <aside className="study-sim-guidance" aria-label={`${name} guidance`}>
     <strong>{isStudySim ? 'StudySim only' : name === 'Simulations' ? 'Simulation guide' : 'Folder description'}</strong>
-    {isStudySim && <p>Use these scripts to promote StudySim, not StealthGPT.</p>}
     {editing && coach ? <div className="folder-description-editor">
       <label htmlFor={labelId}>Short folder description</label>
-      <textarea id={labelId} value={text} onChange={e => setText(e.target.value)} maxLength={1000} rows={3} disabled={busy} />
+      <textarea id={labelId} value={text} onChange={e => setText(e.target.value)} maxLength={isStudySim ? 1000 + 'Use these scripts to promote StudySim, not StealthGPT.'.length + 2 : 1000} rows={3} disabled={busy} />
       <div className="save-actions">
         <button type="button" className="secondary" disabled={busy} onClick={() => setEditing(false)}>Cancel</button>
         <button type="button" className="button" disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save description'}</button>

@@ -165,6 +165,16 @@ function Library() {
         </div>
       )}
       {active !== 'all' && <FolderDescription folder={active} subfolder={child} editable />}
+      {active === 'study-sim' && (
+        <a className="study-simulation-callout" href="/simulations">
+          <span className="simulation-icon"><Play size={20} aria-hidden="true" /></span>
+          <span>
+            <strong>Simulation</strong>
+            <span>Before filming, open the simulations for video examples and recording instructions.</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
       {error && (
         <p className="notice error" role="alert">
           {error} <button onClick={() => location.reload()}>Try again</button>
