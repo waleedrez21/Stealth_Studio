@@ -2145,3 +2145,21 @@ textarea,
 .folder-placement-picker label { display: flex; gap: 10px; align-items: center; min-height: 36px; }
 .folder-placement-picker input { width: 18px; height: 18px; flex: none; accent-color: var(--green); }
 .script-folder-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+
+.study-simulation-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--green);
+  text-decoration: none;
+}
+.study-simulation-callout:hover { background: #ead5be; }
+.study-simulation-callout:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.study-simulation-callout strong { display: block; font-size: 18px; }
+.study-simulation-callout strong + span { display: block; color: var(--text); font-size: 14px; line-height: 1.45; }

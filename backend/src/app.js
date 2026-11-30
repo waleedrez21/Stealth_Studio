@@ -103,6 +103,8 @@ export function createApp({ store, verifyToken, origins, coachEmails = [], rateL
     const parsed = folderDescriptionInput.safeParse(req.body);
     if (!parsed.success)
       return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Check the description.' });
+    if (req.params.folder !== 'study-sim' && parsed.data.description.length > 1000)
+      return res.status(400).json({ error: 'Keep the folder description under 1,000 characters.' });
     res.json(await store.saveFolderDescription(parsed.data, req.user, req.params.folder));
   });
   async function saveIdea(req, res) {

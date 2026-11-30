@@ -922,7 +922,7 @@ test('Study Sim folder descriptions are public, shared, validated and protected 
   assert.equal(initial.data.revision,0);
   for (const token of [undefined,'outsider','unverified'])
     assert.ok([401,403].includes((await call(path,{token,method:'PATCH',body:{description:'Changed',revision:0}})).status));
-  for (const body of [{description:'x'.repeat(1001),revision:0},{description:'Missing revision'},{description:'Bad revision',revision:-1}])
+  for (const body of [{description:'x'.repeat(1100),revision:0},{description:'Missing revision'},{description:'Bad revision',revision:-1}])
     assert.equal((await call(path,{token:'a',method:'PATCH',body})).status,400);
   const saved=await call(path,{token:'a',method:'PATCH',body:{description:'Promote Study Sim only. Keep flashcards and study tools with Study Sim.',revision:0}});
   assert.equal(saved.status,200); assert.equal(saved.data.revision,1);
@@ -1082,4 +1082,20 @@ test('one published script keeps its additional placements across edits', async 
   const removed = await call(path, { ...edit, body: { ...body, additionalFolders: [], revision: updated.data.revision } });
   assert.equal(removed.status, 200);
   assert.deepEqual((await call(path)).data.additionalFolders, []);
+});
+
+test('legacy StudySim guidance includes the editable intro without losing saved notes', async (t) => {
+  const { call, db } = await server(t);
+  const path = '/api/folders/study-sim/description';
+  const notes = 'Please do the Simulation videos as well.';
+  await db.collection('folderDescriptions').doc('study-sim').create({ description: notes, revision: 4 });
+  assert.deepEqual((await call(path)).data, {
+    description: 'Use these scripts to promote StudySim, not StealthGPT.\n\n' + notes,
+    revision: 4,
+  });
+  const saved = await call(path, {
+    token: 'a', method: 'PATCH', body: { description: notes, revision: 4 },
+  });
+  assert.equal(saved.status, 200);
+  assert.deepEqual((await call(path)).data, { description: notes, revision: 5 });
 });
