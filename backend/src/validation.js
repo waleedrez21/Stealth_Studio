@@ -19,14 +19,17 @@ function validSubfolder(folder, child) {
   if (child === 'studysim' || child === 'rizzmyprofessor') return folder === 'study-sim';
   return folder === 'general' && ['stealthgpt', 'humanchatgpt', 'affiliate-scripts'].includes(child);
 }
+const folderSchema = z.enum(['general', 'first-10', 'engagement', 'study-sim']);
+const subfolderSchema = z.enum(['', 'stealthgpt', 'humanchatgpt', 'affiliate-scripts', 'studysim', 'rizzmyprofessor']);
 export const scriptInput = z
   .object({
     title: z.string().trim().max(150),
     summary: richText(300).default(''),
     notes: richText(5000),
     status: z.enum(['draft', 'published']),
-    folder: z.enum(['general', 'first-10', 'engagement', 'study-sim']).default('general'),
-    subfolder: z.enum(['', 'stealthgpt', 'humanchatgpt', 'affiliate-scripts', 'studysim', 'rizzmyprofessor']).optional(),
+    folder: folderSchema.default('general'),
+    subfolder: subfolderSchema.optional(),
+    additionalFolders: z.array(z.object({ folder: folderSchema, subfolder: subfolderSchema.default('') })).max(8).optional(),
     urgent: z.boolean().optional(),
     references: z
       .array(
@@ -91,7 +94,8 @@ export const scriptInput = z
       .max(48),
   })
   .superRefine((s, ctx) => {
-    if (s.subfolder && !validSubfolder(s.folder, s.subfolder))
+    if ((s.subfolder && !validSubfolder(s.folder, s.subfolder)) ||
+        s.additionalFolders?.some(({ folder, subfolder }) => subfolder && !validSubfolder(folder, subfolder)))
       ctx.addIssue({ code: 'custom', message: 'Choose the matching folder for this subfolder.' });
     if (
       s.status === 'published' &&
@@ -123,6 +127,13 @@ export function nextRecord(existing, input, user, now) {
   }
   const folder = input.folder ?? existing?.folder ?? 'general';
   const child = input.subfolder ?? (existing?.folder === folder ? existing.subfolder : '') ?? '';
+  const seen = new Set([`${folder}/${child}`]);
+  const additionalFolders = (input.additionalFolders ?? existing?.additionalFolders ?? []).filter((placement) => {
+    const key = `${placement.folder}/${placement.subfolder}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   return {
     ...existing,
     title: input.title || 'Untitled script',
@@ -132,6 +143,7 @@ export function nextRecord(existing, input, user, now) {
     status: input.status,
     folder,
     subfolder: validSubfolder(folder, child) ? child : '',
+    additionalFolders,
     urgent: input.urgent ?? existing?.urgent ?? false,
     references: input.references ?? existing?.references ?? [],
     revision: existing ? existing.revision + 1 : 0,

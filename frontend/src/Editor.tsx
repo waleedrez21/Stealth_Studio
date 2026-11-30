@@ -7,6 +7,9 @@ import ReferenceVideos, { type ReferenceVideo } from './ReferenceVideos';
 import ReferenceEditor from './ReferenceEditor';
 import {
   folders,
+  folderPlacements,
+  placementKey,
+  type FolderPlacement,
   folderId,
   subfoldersFor,
   folderName,
@@ -36,6 +39,7 @@ type Draft = {
   blocks: Block[];
   folder?: string;
   subfolder?: string;
+  additionalFolders?: FolderPlacement[];
   urgent?: boolean;
   references?: ReferenceVideo[];
   revision: number;
@@ -60,6 +64,8 @@ export default function Editor({
   const [subfolder, setSubfolder] = useState<SubfolderId>(
     subfolderId(initial ? initial.subfolder : initialSubfolder, folder),
   );
+  const [additionalFolders, setAdditionalFolders] = useState(initial?.additionalFolders ?? []);
+  const primaryKey = placementKey({ folder, subfolder });
   const [urgent, setUrgent] = useState(initial?.urgent === true);
   const [title, setTitle] = useState(initial?.title || '');
   const [summary, setSummary] = useState(initial?.summary || '');
@@ -75,9 +81,10 @@ export default function Editor({
   const [revision, setRevision] = useState(initial?.revision);
   const value = useMemo<ScriptValue>(() => ({
     title, summary, notes, folder, subfolder: subfolderId(subfolder, folder), urgent,
+    additionalFolders: additionalFolders.filter(place => placementKey(place) !== primaryKey),
     references: references.map(r => ({ label: r.label.trim(), url: r.url.trim() })).filter(r => r.label || r.url),
     blocks: blocks.map(({ editorKey, ...block }) => block), status: mode,
-  }), [title, summary, notes, folder, subfolder, urgent, references, blocks, mode]);
+  }), [title, summary, notes, folder, subfolder, primaryKey, additionalFolders, urgent, references, blocks, mode]);
   const autosave = useScriptAutosave(value, { id: initial?.id, revision: initial?.revision }, busy || uploading, result => {
     setDraftId(result.id); setRevision(result.revision); setError('');
     if (mode === 'draft' && result.status === 'draft') history.replaceState(null, '', `/drafts/${result.id}`);
@@ -233,7 +240,7 @@ export default function Editor({
         ) : (
           <>
             <label className="field">
-              Post to folder
+              Primary folder
               <select
                 className="folder-select"
                 value={folder}
@@ -266,6 +273,22 @@ export default function Editor({
                 </select>
               </label>
             )}
+            <details className="study-sim-guidance folder-placement-picker">
+              <summary>Also show in other folders{value.additionalFolders?.length ? ` (${value.additionalFolders.length})` : ''}</summary>
+              <p>Choose extra folders or subfolders for this same script.</p>
+              {folderPlacements.filter(place => placementKey(place) !== primaryKey).map(place => {
+                const key = placementKey(place);
+                return <label key={key}>
+                  <input type="checkbox"
+                    checked={additionalFolders.some(item => placementKey(item) === key)}
+                    onChange={e => {
+                      const checked = e.target.checked;
+                      setAdditionalFolders(items => checked ? [...items, place] : items.filter(item => placementKey(item) !== key));
+                    }} />
+                  {scriptFolderName(place.folder, place.subfolder)}
+                </label>;
+              })}
+            </details>
             <label className="field">
               Script title
               <input

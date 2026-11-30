@@ -1058,3 +1058,28 @@ test('moving a published script to drafts keeps the same script and protects its
   assert.equal((await call(path)).data.status, 'published');
   assert.equal((await fetch(base + '/api/images/' + image.id)).status, 200);
 });
+
+test('one published script keeps its additional placements across edits', async (t) => {
+  const { call } = await server(t);
+  const primary = { folder: 'first-10', subfolder: '' };
+  const extra = { folder: 'general', subfolder: 'stealthgpt' };
+  const body = { ...draft, ...primary, status: 'published' };
+  const bad = await call('/api/scripts', { token: 'a', method: 'POST', body: {
+    ...body, additionalFolders: [{ folder: 'engagement', subfolder: 'stealthgpt' }],
+  } });
+  assert.equal(bad.status, 400);
+  const created = await call('/api/scripts', { token: 'a', method: 'POST', body: {
+    ...body, additionalFolders: [primary, extra, extra],
+  } });
+  assert.equal(created.status, 201);
+  const path = '/api/scripts/' + created.data.id;
+  assert.deepEqual((await call(path)).data.additionalFolders, [extra]);
+  assert.equal((await call('/api/scripts')).data.length, 1);
+  const edit = { token: 'b', method: 'PATCH' };
+  const updated = await call(path, { ...edit, body: { ...body, title: 'Updated', revision: created.data.revision } });
+  assert.equal(updated.status, 200);
+  assert.deepEqual((await call(path)).data.additionalFolders, [extra]);
+  const removed = await call(path, { ...edit, body: { ...body, additionalFolders: [], revision: updated.data.revision } });
+  assert.equal(removed.status, 200);
+  assert.deepEqual((await call(path)).data.additionalFolders, []);
+});
