@@ -1,3 +1,4 @@
+import type { FolderPlacement } from './folders';
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { plainText } from './rich-text.js';
@@ -5,7 +6,7 @@ import { createScriptAutosave, type AutosaveState, type AutosaveController, type
 import type { Block } from './data';
 
 export type ScriptValue = {
-  title: string; summary: string; notes: string; folder: string; subfolder: string;
+  title: string; summary: string; notes: string; folder: string; subfolder: string; additionalFolders?: FolderPlacement[];
   urgent: boolean; references: { label: string; url: string }[]; blocks: Block[];
   status: 'draft' | 'published';
 };

@@ -1,3 +1,4 @@
+import type { FolderPlacement } from './folders';
 import type { AudioChoice } from './AudioEditor';
 import type { SectionLabel } from './sections';
 export type Block =
@@ -14,6 +15,7 @@ export type Script = {
   sample?: boolean;
   folder?: string;
   subfolder?: string;
+  additionalFolders?: FolderPlacement[];
   urgent?: boolean;
   references?: { label: string; url: string }[];
   revision?: number;

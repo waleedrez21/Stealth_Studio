@@ -2140,3 +2140,8 @@ textarea,
 .simulations-page .simulation-card .reference-videos h2 { margin-bottom: 8px !important; }
 .simulations-page .simulation-card .reference-list { gap: 4px; }
 .simulations-page .simulation-card .reference-list > a { padding: 9px 8px; }
+
+.folder-placement-picker summary { cursor: pointer; font-weight: 600; }
+.folder-placement-picker label { display: flex; gap: 10px; align-items: center; min-height: 36px; }
+.folder-placement-picker input { width: 18px; height: 18px; flex: none; accent-color: var(--green); }
+.script-folder-links { display: flex; flex-wrap: wrap; gap: 0 16px; }

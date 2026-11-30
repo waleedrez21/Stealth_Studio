@@ -1,8 +1,8 @@
 import { Folder, Files, Play } from 'lucide-react';
 import {
   folders,
-  folderId,
-  subfolderId,
+  inScriptFolder,
+  type ScriptFolders,
   subfoldersFor,
   folderName,
   folderHref,
@@ -15,7 +15,7 @@ export default function FolderNav({
   base = '/',
   child = '',
 }: {
-  records: { folder?: string; subfolder?: string }[];
+  records: ScriptFolders[];
   active: FolderId | 'all';
   base?: string;
   child?: SubfolderId;
@@ -42,7 +42,7 @@ export default function FolderNav({
             <Folder size={20} />
             <span>{folder.name}</span>
             <span className="folder-count">
-              {records.filter((s) => folderId(s.folder) === folder.id).length}
+              {records.filter((s) => inScriptFolder(s, folder.id)).length}
             </span>
           </a>
         ))}
@@ -69,7 +69,7 @@ export default function FolderNav({
               <span className="folder-count">
                 {
                   records.filter(
-                    (s) => folderId(s.folder) === active && subfolderId(s.subfolder, active) === f.id,
+                    (s) => inScriptFolder(s, active, f.id),
                   ).length
                 }
               </span>

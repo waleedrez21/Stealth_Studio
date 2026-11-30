@@ -3,7 +3,7 @@ import ScriptText from './ScriptText';
 import ReferenceVideos from './ReferenceVideos';
 import FolderNav from './FolderNav';
 import FolderDescription, { SimulationDescription } from './FolderDescription';
-import { selectedFolder, folderId, subfolderId, folderHref, scriptFolderName } from './folders';
+import { selectedFolder, folderId, subfolderId, folderHref, scriptFolderName, inScriptFolder, scriptPlacements, placementKey } from './folders';
 import RichContent from './RichContent';
 import { plainText } from './rich-text.js';
 import { useEffect, useState, lazy, Suspense } from 'react';
@@ -108,7 +108,7 @@ function Card({
           )}
         </div>
       </div>
-      <span className="folder-label">{scriptFolderName(s.folder, s.subfolder)}</span>
+      <span className="folder-label">{scriptPlacements(s).map(place => scriptFolderName(place.folder, place.subfolder)).join(' · ')}</span>
       <h2>{s.title || 'Untitled script'}</h2>
       <p>{cardSummary(s) || (draft ? 'This script is a work in progress.' : '')}</p>
       {draft && <div className="draft-author">Last saved by {s.updatedBy || s.author}</div>}
@@ -136,7 +136,7 @@ function Library() {
     active === 'all'
       ? [...records]
       : records.filter(
-          (s) => folderId(s.folder) === active && (!child || subfolderId(s.subfolder, folderId(s.folder)) === child),
+          (s) => inScriptFolder(s, active, child),
         )
   ).sort(
     (a, b) =>
@@ -295,7 +295,7 @@ function Drafts() {
     active === 'all'
       ? records
       : records.filter(
-          (s) => folderId(s.folder) === active && (!child || subfolderId(s.subfolder, folderId(s.folder)) === child),
+          (s) => inScriptFolder(s, active, child),
         );
   return (
     <CoachGate>
@@ -361,7 +361,7 @@ function ArchiveLibrary() {
   const active = selectedFolder(new URLSearchParams(location.search).get('folder'));
   const child = subfolderId(new URLSearchParams(location.search).get('subfolder'), active);
   const records = data || [];
-  const visible = records.filter(s => active === 'all' || (folderId(s.folder) === active && (!child || subfolderId(s.subfolder, folderId(s.folder)) === child)));
+  const visible = records.filter(s => active === 'all' || (inScriptFolder(s, active, child)));
   return <CoachGate><main className="library">
     <div className="page-heading"><div>
       <div className="eyebrow">COACH WORKSPACE</div>
@@ -385,12 +385,13 @@ function Body({ s }: { s: Script }) {
       <FolderDescription folder={folderId(s.folder)} subfolder={subfolderId(s.subfolder, folderId(s.folder))} />
       <ReferenceVideos references={s.references} />
       <RichContent className="reader-summary" value={s.summary} />
-      <a
-        className="reader-folder"
-        href={folderHref('/', folderId(s.folder), subfolderId(s.subfolder, folderId(s.folder)))}
-      >
-        {scriptFolderName(s.folder, s.subfolder)}
-      </a>
+      <div className="script-folder-links">
+        {scriptPlacements(s).map(place => (
+          <a className="reader-folder" key={placementKey(place)} href={folderHref('/', place.folder, place.subfolder)}>
+            {scriptFolderName(place.folder, place.subfolder)}
+          </a>
+        ))}
+      </div>
       <div className="script-body">
         {s.blocks.map((b, i) =>
           b.type === 'text' ? (

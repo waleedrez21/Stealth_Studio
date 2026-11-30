@@ -36,3 +36,23 @@ export function folderName(value: unknown) {
 export function selectedFolder(value: unknown): FolderId | 'all' {
   return folders.some((f) => f.id === value) ? (value as FolderId) : 'all';
 }
+
+export type FolderPlacement = { folder: FolderId; subfolder: SubfolderId };
+export type ScriptFolders = { folder?: string; subfolder?: string; additionalFolders?: FolderPlacement[] };
+export const folderPlacements: FolderPlacement[] = folders.flatMap(({ id }) => [
+  { folder: id, subfolder: '' as const },
+  ...subfoldersFor(id).map(({ id: child }) => ({ folder: id, subfolder: child })),
+]);
+
+export function placementKey({ folder, subfolder }: FolderPlacement) {
+  return `${folder}/${subfolder}`;
+}
+
+export function scriptPlacements(script: ScriptFolders): FolderPlacement[] {
+  const folder = folderId(script.folder);
+  return [{ folder, subfolder: subfolderId(script.subfolder, folder) }, ...(script.additionalFolders ?? [])];
+}
+
+export function inScriptFolder(script: ScriptFolders, folder: FolderId, subfolder: SubfolderId = '') {
+  return scriptPlacements(script).some(place => place.folder === folder && (!subfolder || place.subfolder === subfolder));
+}
