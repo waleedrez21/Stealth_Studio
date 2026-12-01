@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { Pencil, Trash2, Archive, ArchiveRestore, FilePenLine } from 'lucide-react';
+import { Pencil, Trash2, Archive, ArchiveRestore, FilePenLine, Copy } from 'lucide-react';
 import { api } from './api';
+import type { Script } from './data';
 export default function ScriptActions({
   id,
   title,
@@ -10,6 +11,7 @@ export default function ScriptActions({
   disabled = false,
   archived,
   canMoveToDraft = false,
+  duplicateSource,
 }: {
   id: string;
   title: string;
@@ -19,13 +21,44 @@ export default function ScriptActions({
   disabled?: boolean;
   archived?: boolean;
   canMoveToDraft?: boolean;
+  duplicateSource?: Script;
 }) {
+  const duplicateRequest = useRef<string | null>(null);
+  const [duplicateError, setDuplicateError] = useState('');
+  const [duplicating, setDuplicating] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const draftDialog = useRef<HTMLDialogElement>(null);
   const [draftError, setDraftError] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [archiveError, setArchiveError] = useState('');
+  async function duplicateToDraft() {
+    if (!duplicateSource) return;
+    setBusy(true);
+    setDuplicating(true);
+    setDuplicateError('');
+    try {
+      if (!duplicateRequest.current) {
+        const { title, summary, notes, blocks, folder, subfolder, additionalFolders, references } = duplicateSource;
+        const suffix = ' (copy)';
+        duplicateRequest.current = JSON.stringify({
+          title: title.slice(0, 150 - suffix.length) + suffix,
+          summary, notes, blocks, folder, subfolder, additionalFolders, references,
+          status: 'draft', creationId: crypto.randomUUID(), requestId: crypto.randomUUID(),
+        });
+      }
+      const result = await api<{ id: string }>('/api/scripts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: duplicateRequest.current,
+      });
+      location.assign(`/drafts/${result.id}`);
+    } catch (e) {
+      setDuplicateError(e instanceof Error ? e.message : 'Couldn’t duplicate this script. Try again.');
+      setDuplicating(false);
+      setBusy(false);
+    }
+  }
   async function changeArchive() {
     setBusy(true);
     setArchiveError('');
@@ -73,6 +106,13 @@ export default function ScriptActions({
   }
   return (
     <div className="script-actions">
+      {duplicateSource && (
+        <button type="button" className="secondary" disabled={disabled || busy} onClick={duplicateToDraft}>
+          <Copy size={16} />
+          {duplicating ? 'Duplicating…' : 'Duplicate to draft'}
+        </button>
+      )}
+      {duplicateError && <p className="notice error" role="alert">{duplicateError}</p>}
       {canMoveToDraft && (
         <>
           <button

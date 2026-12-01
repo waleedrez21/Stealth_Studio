@@ -465,6 +465,7 @@ function Reader({ id }: { id: string }) {
                 editHref={data?.status === 'archived' ? undefined : `/scripts/${id}/edit`}
                 archived={data?.status === 'archived'}
                 canMoveToDraft={data?.status === 'published'}
+                duplicateSource={data?.status === 'published' ? s : undefined}
                 afterDelete={data?.status === 'archived' ? '/archive' : '/'}
               />
             )}
