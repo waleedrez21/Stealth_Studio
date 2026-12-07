@@ -265,7 +265,7 @@ function Simulations() {
         <div>
           <div className="eyebrow">STUDYSIM · INTERACTIVE DEMOS</div>
           <h1>Choose a simulation.</h1>
-          <p>Open a creator-led tutor simulation and follow the visuals as the lesson plays.</p>
+          <p>Follow the tutor’s cues as you film. For your final shot, point directly at the StudySim logo and hold the frame so viewers can read studysim.ai.</p>
         </div>
         <span className="count">{options.length} simulations</span>
       </div>
