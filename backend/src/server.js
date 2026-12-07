@@ -3,6 +3,7 @@ import { firebaseServices } from './firebase.js';
 import { firestoreStore } from './store.js';
 import { createApp } from './app.js';
 import { labelExistingStudySimScripts } from './studysim-migration.js';
+import { refreshProductDemos } from './demo-refresh.js';
 const { db, auth, bucket } = firebaseServices();
 const origins = (process.env.FRONTEND_ORIGINS || '')
   .split(',')
@@ -21,6 +22,7 @@ const app = createApp({
 });
 const labeled = await labelExistingStudySimScripts(db);
 console.log(`StudySim folder migration complete: ${labeled} scripts labeled`);
+console.log("StealthGPT demo refresh:", await refreshProductDemos(db));
 const port = Number(process.env.PORT || 3001);
 const server = app.listen(port, '0.0.0.0', () =>
   console.log(`Stealth Studio API listening on port ${port}`),
