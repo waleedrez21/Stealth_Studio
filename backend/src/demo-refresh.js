@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import patches from './demo-refresh-data.json' with { type: 'json' };
+import cues from './creator-cues.json' with { type: 'json' };
 import scenes from './reference-scenes.json' with { type: 'json' };
 import { normalizeText } from './rich-text.js';
 
@@ -8,12 +9,18 @@ export async function refreshProductDemos(db) {
 }
 
 export function refreshReferenceScenes(db) {
-  return applyScenes(db, 'stealthgpt-reference-scenes-dec-2026', scenes, (p, text) => {
+  return applyScenes(db, 'stealthgpt-reference-scenes-dec-2026', scenes, replaceLines);
+}
+
+export function refreshCreatorCues(db) {
+  return applyScenes(db, 'stealthgpt-creator-cues-dec-2026', cues, replaceLines);
+}
+
+function replaceLines(p, text) {
     const prefix = 'stealth:rich:v1:';
     const doc = JSON.parse(text.slice(prefix.length));
     doc.content.splice(p.start, p.count, ...p.lines.map(text => ({ type: 'paragraph', content: [{ type: 'text', text }] })));
     return prefix + JSON.stringify(doc);
-  });
 }
 
 function applyScenes(db, key, patches, replacement) {
