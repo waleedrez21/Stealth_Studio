@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import patches from './demo-refresh-data.json' with { type: 'json' };
+import dashboardDemo from './dashboard-demo.json' with { type: 'json' };
 import campusDemo from './campus-demo.json' with { type: 'json' };
 import cues from './creator-cues.json' with { type: 'json' };
 import scenes from './reference-scenes.json' with { type: 'json' };
@@ -19,6 +20,10 @@ export function refreshCreatorCues(db) {
 
 export function refreshCampusDemo(db) {
   return applyScenes(db, 'stealthgpt-campus-demo-dec-2026', campusDemo, replaceLines);
+}
+
+export function refreshDashboardDemo(db) {
+  return applyScenes(db, 'stealthgpt-dashboard-demo-dec-2026', dashboardDemo, replaceLines);
 }
 
 function replaceLines(p, text) {
