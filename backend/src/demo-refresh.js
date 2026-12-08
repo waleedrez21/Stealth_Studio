@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import patches from './demo-refresh-data.json' with { type: 'json' };
+import directEssayDemo from './direct-essay-demo.json' with { type: 'json' };
 import dashboardDemo from './dashboard-demo.json' with { type: 'json' };
 import campusDemo from './campus-demo.json' with { type: 'json' };
 import cues from './creator-cues.json' with { type: 'json' };
@@ -24,6 +25,10 @@ export function refreshCampusDemo(db) {
 
 export function refreshDashboardDemo(db) {
   return applyScenes(db, 'stealthgpt-dashboard-demo-dec-2026', dashboardDemo, replaceLines);
+}
+
+export function refreshDirectEssayDemo(db) {
+  return applyScenes(db, 'stealthgpt-direct-essay-demo-dec-2026', directEssayDemo, replaceLines);
 }
 
 function replaceLines(p, text) {
