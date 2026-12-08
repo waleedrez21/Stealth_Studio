@@ -1,9 +1,23 @@
 import { createHash } from 'node:crypto';
 import patches from './demo-refresh-data.json' with { type: 'json' };
+import scenes from './reference-scenes.json' with { type: 'json' };
 import { normalizeText } from './rich-text.js';
 
 export async function refreshProductDemos(db) {
-  const marker = db.collection('migrations').doc('stealthgpt-product-demos-dec-2026');
+  return applyScenes(db, 'stealthgpt-product-demos-dec-2026', patches, p => p.new);
+}
+
+export function refreshReferenceScenes(db) {
+  return applyScenes(db, 'stealthgpt-reference-scenes-dec-2026', scenes, (p, text) => {
+    const prefix = 'stealth:rich:v1:';
+    const doc = JSON.parse(text.slice(prefix.length));
+    doc.content.splice(p.start, p.count, ...p.lines.map(text => ({ type: 'paragraph', content: [{ type: 'text', text }] })));
+    return prefix + JSON.stringify(doc);
+  });
+}
+
+function applyScenes(db, key, patches, replacement) {
+  const marker = db.collection('migrations').doc(key);
   const scripts = db.collection('scripts');
   return db.runTransaction(async tx => {
     const applied = await tx.get(marker);
@@ -23,7 +37,7 @@ export async function refreshProductDemos(db) {
         return;
       }
       const blocks = [...s.blocks];
-      blocks[p.block] = { ...original, text: normalizeText(p.new, 20000) };
+      blocks[p.block] = { ...original, text: normalizeText(replacement(p, original.text), 20000) };
       tx.update(refs[i], { blocks, revision: s.revision + 1, updatedAt: new Date().toISOString() });
       result.updated++;
     });
