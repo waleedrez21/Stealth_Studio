@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { publishHomepageCta } from './homepage-cta.js';
 import { pausePromotionAndSaveDraft } from './pause-promotion.js';
 import { movePricingCtaIntoScripts, publishPricingCta } from './pricing-cta.js';
 import { firebaseServices } from './firebase.js';
@@ -34,6 +35,7 @@ console.log("StealthGPT GTA finals demo:", await refreshGtaFinalsDemo(db));
 console.log("StealthGPT pricing CTA:", await publishPricingCta(db));
 console.log("StealthGPT inline pricing CTA:", await movePricingCtaIntoScripts(db));
 console.log("Promotion paused and draft saved:", await pausePromotionAndSaveDraft(db));
+console.log("StealthGPT homepage CTA:", await publishHomepageCta(db));
 const port = Number(process.env.PORT || 3001);
 const server = app.listen(port, '0.0.0.0', () =>
   console.log(`Stealth Studio API listening on port ${port}`),
