@@ -246,6 +246,15 @@ function Simulations() {
       references: [{ label: 'Video inspiration · Creator delivery', url: 'https://www.tiktok.com/@mia.offrecord/video/7686987281701391629?is_from_webapp=1&sender_device=pc&web_id=7601324424528561665' }],
     },
     {
+      title: 'THE CELL GROUP CHAT',
+      subtitle: 'The animal-cell study session',
+      description: 'A casual group-chat analogy turns the nucleus, DNA, mitochondria, ribosomes and cell membrane into memorable characters.',
+      href: '/simulations/studysim-tutor.html?take=cell-group-chat',
+      Icon: Activity,
+      number: '04',
+      references: [{ label: 'Video inspiration · StudySim lesson format', url: 'https://www.tiktok.com/@celin.enotes/video/7715595594940599582' }],
+    },
+    {
       title: 'QUICK FINGER THE PATIENT',
       subtitle: 'The capillary-refill cold call',
       description: 'A chaotic bedside instruction turns into a quick visual lesson on capillary refill and peripheral perfusion.',
