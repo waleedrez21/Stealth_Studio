@@ -259,6 +259,15 @@ function Simulations() {
       ],
     },
     {
+      title: 'THE BLADDER???',
+      subtitle: 'Urinary system · Anatomy',
+      description: 'A brutally funny anatomy correction: kidneys produce urine; the bladder stores it. Includes a progressive urinary-system whiteboard.',
+      href: '/simulations/studysim-tutor.html?take=urinary-system',
+      Icon: Activity,
+      number: '05',
+      references: [{ label: 'Video inspiration · Urinary system lesson', url: 'https://www.tiktok.com/' }],
+    },
+    {
       title: 'THE CELL GROUP CHAT',
       subtitle: 'The animal-cell study session',
       description: 'A casual group-chat analogy turns the nucleus, DNA, mitochondria, ribosomes and cell membrane into memorable characters.',
