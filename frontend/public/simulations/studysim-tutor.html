@@ -155,6 +155,13 @@ dialog{width:min(580px,calc(100% - 24px));max-height:80svh;overflow:auto;border:
 <g id="ur-bladder" class="reveal"><path id="ur-bladder-outline" pathLength="1" d="M365 326 C342 343 341 379 370 394 Q410 416 450 394 C479 379 478 343 455 326 Q410 307 365 326Z" class="stroke green draw"/><text x="410" y="438" text-anchor="middle" class="g" font-size="19">BLADDER · STORES URINE</text></g>
 <g id="ur-labels" class="reveal"><text x="410" y="112" text-anchor="middle" class="g" font-size="20">KIDNEYS · MAKE URINE</text><path id="ur-label-line" pathLength="1" d="M410 120v24" class="stroke green draw"/></g>
 <g id="ur-bottle" class="reveal"><rect x="665" y="135" width="74" height="150" rx="15" fill="#e7f3ff" stroke="#3984c6" stroke-width="4"/><rect x="685" y="116" width="34" height="22" rx="5" fill="#d3e9ff" stroke="#3984c6" stroke-width="3"/><path d="M674 223h56" stroke="#3984c6" stroke-width="3"/><text x="702" y="310" text-anchor="middle" font-size="16" fill="#3984c6">WATER</text><path id="ur-bottle-x1" pathLength="1" d="M650 125 755 300" class="stroke draw" stroke="#d94d4d" stroke-width="8"/><path id="ur-bottle-x2" pathLength="1" d="M755 125 650 300" class="stroke draw" stroke="#d94d4d" stroke-width="8"/><text x="702" y="340" text-anchor="middle" class="o" font-size="16">DOES NOT</text><text x="702" y="360" text-anchor="middle" class="o" font-size="16">MAKE URINE</text></g>
+<g id="ur-cat" class="reveal" transform="translate(748 372)">
+<path d="M-36 13Q-47-13-29-29L-34-53Q-14-51-2-36Q13-40 25-31L42-48L44-17Q56 7 40 29Q20 47-5 42Q-30 38-36 13Z" fill="#287be8" stroke="#1555b7" stroke-width="4"/>
+<path d="M-25-25Q-13-34-3-24M23-25L35-33" fill="none" stroke="#75b5ff" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="-14" cy="1" rx="9" ry="12" fill="white"/><ellipse cx="18" cy="1" rx="9" ry="12" fill="white"/>
+<circle cx="-12" cy="3" r="4.5" fill="#172a43"/><circle cx="16" cy="3" r="4.5" fill="#172a43"/>
+<path d="M-2 18Q4 24 10 18" fill="none" stroke="#172a43" stroke-width="3" stroke-linecap="round"/><path d="M-2 13L4 16L9 13" fill="#ff9eae"/>
+</g>
 <g id="ur-takeaway" class="reveal"><rect x="70" y="12" width="680" height="44" rx="12" fill="#e4f5eb" stroke="#badfcd" opacity=".0"/><text x="410" y="88" text-anchor="middle" class="g" font-size="20">KIDNEYS PRODUCE · BLADDER STORES</text></g>
 </svg>
 <div class="ur-choice-panel" id="ur-choice-panel" aria-label="Choose which organ produces urine">
@@ -391,7 +398,8 @@ function tick(now){
       } else if(sceneIndex===2 && s.step===1){
         if(time<drawingDelay) board(0,0);
         else board(1,progress);
-      } else board(s.step,s.step===0?s.openingProgress:progress);
+      } else if(sceneIndex===4&&s.step===0) board(0,0);
+      else board(s.step,s.step===0?s.openingProgress:progress);
       const captionBeat=sceneIndex===2&&s.step===1?Math.max(0,starts.findIndex(start=>start>time)-1):beat;
       caption('Professor Helena',scene.tutor[s.step][captionBeat]);
       const audioFinished=s.playable?(s.audioStopped||audio.ended):time>=duration;
