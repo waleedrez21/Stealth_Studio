@@ -258,6 +258,15 @@ function Simulations() {
         { label: 'StudySim format inspiration 3', url: 'https://www.instagram.com/reels/DdcBc2Dv6Pz/' },
       ],
     },
+    {
+      title: 'THE CELL GROUP CHAT',
+      subtitle: 'The animal-cell study session',
+      description: 'A casual group-chat analogy turns the nucleus, DNA, mitochondria, ribosomes and cell membrane into memorable characters.',
+      href: '/simulations/studysim-tutor.html?take=cell-group-chat',
+      Icon: Activity,
+      number: '04',
+      references: [{ label: 'Video inspiration · StudySim lesson format', url: 'https://www.tiktok.com/@celin.enotes/video/7715595594940599582' }],
+    },
   ];
   return (
     <main className="library simulations-page">
