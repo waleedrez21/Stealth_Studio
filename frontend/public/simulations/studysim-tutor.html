@@ -221,14 +221,14 @@ function board(step, p) {
     show('refill-return-label',progress>.76);
     show('refill-takeaway',progress>.91);
   }else if(sceneIndex===3){
-    const progress=step>1?1:step===0?0:clamp(p);
+    const progress=clamp((step+p)/5);
     draw('cell-underline',clamp(progress/.08)); show('cell-outline',progress>.08);
-    show('cell-nucleus',progress>.20); draw('cell-dna-line',clamp((progress-.24)/.28)); show('cell-dna',progress>.25);
-    show('cell-mito',progress>.10); draw('cell-mito-fold',clamp((progress-.08)/.28)); show('cell-atp',progress>.55);
-    draw('cell-energy-arrow',clamp((progress-.55)/.18)); show('cell-energy-label',progress>.68);
-    show('cell-ribosomes',progress>.10); draw('cell-protein',clamp((progress-.28)/.30)); show('cell-protein-label',progress>.62);
-    show('cell-membrane',progress>.08); draw('cell-gate',clamp((progress-.15)/.30)); draw('cell-gate-arrow',clamp((progress-.55)/.18));
-    show('cell-bouncer',progress>.70); show('cell-takeaway',progress>.90);
+    show('cell-nucleus',progress>.20); draw('cell-dna-line',clamp((progress-.25)/.12)); show('cell-dna',progress>.28);
+    show('cell-mito',progress>.40); draw('cell-mito-fold',clamp((progress-.42)/.12)); show('cell-atp',progress>.50);
+    draw('cell-energy-arrow',clamp((progress-.52)/.12)); show('cell-energy-label',progress>.58);
+    show('cell-ribosomes',progress>.62); draw('cell-protein',clamp((progress-.64)/.12)); show('cell-protein-label',progress>.70);
+    show('cell-membrane',progress>.78); draw('cell-gate',clamp((progress-.80)/.10)); draw('cell-gate-arrow',clamp((progress-.84)/.10));
+    show('cell-bouncer',progress>.88); show('cell-takeaway',progress>.96);
   }
 
 
