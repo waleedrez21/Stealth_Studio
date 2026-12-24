@@ -265,6 +265,7 @@ function Simulations() {
       href: '/simulations/studysim-tutor.html?take=urinary-system',
       Icon: Activity,
       number: '05',
+      references: [{ label: 'Video inspiration · StudySim quiz format', url: 'https://vt.tiktok.com/ZSGonLgrr/' }],
     },
     {
       title: 'THE CELL GROUP CHAT',
