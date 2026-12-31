@@ -7,7 +7,7 @@ import { selectedFolder, folderId, subfolderId, folderHref, scriptFolderName, in
 import RichContent from './RichContent';
 import { plainText } from './rich-text.js';
 import { useEffect, useState, lazy, Suspense } from 'react';
-import { FileText, CalendarDays, FilePenLine, Pin, Play, HeartPulse, Activity } from 'lucide-react';
+import { FileText, CalendarDays, FilePenLine, Pin, Play, HeartPulse, Activity, Shuffle } from 'lucide-react';
 import Shell from './Shell';
 import { api } from './api';
 import { samples, dateLabel, type Script } from './data';
@@ -275,6 +275,15 @@ function Simulations() {
       Icon: Activity,
       number: '04',
       references: [{ label: 'Video inspiration · StudySim lesson format', url: 'https://www.tiktok.com/@celin.enotes/video/7715595594940599582' }],
+    },
+    {
+      title: 'Random Exam Challenge',
+      subtitle: 'Day 1 · Nursing',
+      description: 'Roll the subject, pages, deadline and grade. Then drag in sample slides, set the exam date and film a scrolling study plan and practice quiz. Press Space for each shot.',
+      href: '/simulations/random-exam.html',
+      Icon: Shuffle,
+      number: '06',
+      references: [{ label: 'Video inspiration · Random exam challenge', url: 'https://www.tiktok.com/player/v1/7717723272388857118' }],
     },
   ];
   return (
@@ -583,3 +592,4 @@ export default function App() {
     </Shell>
   );
 }
+
