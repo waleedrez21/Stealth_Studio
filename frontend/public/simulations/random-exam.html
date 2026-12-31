@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Random Exam Challenge · StudySim</title>
+<link rel="stylesheet" href="random-exam.css">
+</head>
+<body>
+<main id="setup">
+  <header>
+    <img src="media/image-be466f6c63c8.png" alt="StudySim">
+    <a href="/simulations" id="back">‹ &nbsp; All simulations</a>
+    <div class="spacer"></div>
+    <button id="sound" aria-label="Sound" aria-pressed="true"></button>
+    <button id="full" aria-label="Full screen" title="Full screen (F)"></button>
+  </header>
+  <div class="sheet">
+    <section class="cover">
+      <div class="covertext">
+        <div class="label"><b>DAY 01</b> NURSING</div>
+        <h1>Random Exam<br>Challenge</h1>
+        <p>200 pages. One day. You need an A.</p>
+      </div>
+      <svg viewBox="0 0 384 280" class="art" aria-hidden="true">
+        <defs>
+          <pattern id="rule" x="0" y="0" width="150" height="16" patternUnits="userSpaceOnUse"><path d="M0 1h150" stroke="#c1dbf8" stroke-width="1.4"/></pattern>
+          <g id="spark" fill="#fff" stroke="#16191d" stroke-width="3"><path d="M0-19Q3-3 14 0Q3 3 0 19Q-3 3-14 0Q-3-3 0-19Z"/></g>
+        </defs>
+        <g transform="rotate(13 217 140)" stroke="#171b23" stroke-width="3.6" stroke-linejoin="round">
+          <rect x="153" y="37" width="157" height="207" rx="6" fill="#171b23"/>
+          <rect x="147" y="31" width="157" height="207" rx="5" fill="#fffef6"/>
+          <path d="M149 65h153v157H149z" stroke="none" fill="url(#rule)"/>
+          <path d="M170 32v204" stroke="#f4a19d" stroke-width="1.7"/>
+          <path d="M195 53h57M182 71h86M182 87h55M182 103h71" stroke-linecap="round"/>
+          <g fill="none" stroke="#ee5038" stroke-width="6" stroke-linecap="round" transform="rotate(-22 256 167)">
+            <path d="M223 188l23-57 13 57m-27-21h31m14-25v25m-12-13h24"/>
+            <ellipse cx="251" cy="161" rx="57" ry="48"/>
+          </g>
+        </g>
+        <g fill="none" stroke="#171b23" stroke-linecap="round">
+          <path d="M68 83Q34 92 57 141T120 165Q153 151 138 109T107 70" stroke-width="11"/>
+          <path d="M68 83Q34 92 59 139M138 110Q126 65 107 70" stroke-width="5" stroke="#e7f3fa"/>
+          <path d="M69 79l4 9m31-21 4 9" stroke-width="14"/>
+          <path d="M103 171c21 56 52 98 91 77s-4-75-27-109" stroke-width="16"/>
+          <path d="M103 171c21 56 52 98 91 77s-4-75-27-109" stroke-width="9" stroke="#44e9a4"/>
+          <circle cx="164" cy="131" r="24" stroke-width="4" fill="#61e4b0"/>
+          <circle cx="162" cy="127" r="19" stroke-width="3.5" fill="white"/>
+          <circle cx="162" cy="127" r="7" fill="#171b23"/>
+        </g>
+        <use href="#spark" x="134" y="34"/><use href="#spark" x="324" y="196"/><use href="#spark" x="58" y="211"/>
+        <path d="M327 35l10-18m1 31 24-4M32 72 17 58" stroke="#171b23" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <div class="toolbar">
+      <div class="switch"><button id="manual" aria-pressed="true">Manual</button><button id="auto" aria-pressed="false">Auto · 30s</button></div>
+      <p id="modeNote">Press <kbd>Space</kbd> or tap for each shot.</p>
+      <button id="start">Start take <span>→</span></button>
+    </div>
+    <div class="topline"><h2>Shot list</h2><span>Choose a scene to start there</span></div>
+    <div id="shots"></div>
+    <footer><b>3-second countdown</b> · Sample files only · ← Back · R Replay shot · M Menu · F Full screen<br>
+      On touchscreens, swipe to change shots or tap the top left for the menu.</footer>
+  </div>
+</main>
+<div id="stage" hidden></div>
+<dialog id="menu">
+  <div class="topline"><h2>Jump to a shot</h2><button id="close">Close ✕</button></div>
+  <div id="jump"></div>
+  <p id="cue"></p>
+  <button id="home">← Back to setup</button>
+</dialog>
+<script src="random-exam.js"></script>
+</body>
+</html>
